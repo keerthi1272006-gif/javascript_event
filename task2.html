@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form with 10 JavaScript Events</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2,#43cea2);
+    font-family:Arial;
+    transition:0.5s;
+}
+
+.form-box{
+    background:white;
+    padding:25px;
+    width:340px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(255,255,255,0.7);
+    transition:0.3s;
+}
+
+input,button{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    background:#6a11cb;
+    color:white;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#msg{
+    margin-top:10px;
+    font-weight:bold;
+    color:#4a148c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-box"
+     onmouseover="mouseOverEvent()"
+     onmouseout="mouseOutEvent()">
+
+<h3>Registration Form</h3>
+
+<form onsubmit="submitEvent(); return false;">
+
+<input type="text" placeholder="Name"
+       onfocus="focusEvent()"
+       onblur="blurEvent()"
+       onkeydown="keyDownEvent()"
+       onkeyup="keyUpEvent()" required>
+
+<input type="email" placeholder="Email"
+       onchange="changeEvent()" required>
+
+<input type="date" onchange="changeEvent()" required>
+
+<button type="button" onclick="clickEvent()">Click</button>
+<button type="button" ondblclick="doubleClickEvent()">Double Click</button>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<p id="msg">Event message will appear here</p>
+
+</div>
+
+<script>
+/* 1 */
+function clickEvent(){
+    document.body.style.background="#ffecd2";
+    msg.innerHTML="Click Event Triggered";
+}
+
+/* 2 */
+function doubleClickEvent(){
+    document.body.style.background="#cfd9df";
+    msg.innerHTML="Double Click Event Triggered";
+}
+
+/* 3 */
+function mouseOverEvent(){
+    document.querySelector(".form-box").style.transform="scale(1.05)";
+    msg.innerHTML="Mouse Over Event";
+}
+
+/* 4 */
+function mouseOutEvent(){
+    document.querySelector(".form-box").style.transform="scale(1)";
+    msg.innerHTML="Mouse Out Event";
+}
+
+/* 5 */
+function keyDownEvent(){
+    msg.innerHTML="Key Down Event";
+}
+
+/* 6 */
+function keyUpEvent(){
+    msg.innerHTML="Key Up Event";
+}
+
+/* 7 */
+function focusEvent(){
+    document.body.style.background="#d4fc79";
+    msg.innerHTML="Focus Event";
+}
+
+/* 8 */
+function blurEvent(){
+    document.body.style.background="#96e6a1";
+    msg.innerHTML="Blur Event";
+}
+
+/* 9 */
+function changeEvent(){
+    msg.innerHTML="Change Event Occurred";
+}
+
+/* 10 */
+function submitEvent(){
+    document.body.style.background="#a18cd1";
+    msg.innerHTML="Form Submitted Successfully";
+}
+</script>
+
+</body>
+</html>
