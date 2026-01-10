@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student CRUD Form</title>
+
+    <style>
+        /* ===== SHINY BACKGROUND ===== */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+
+            background: linear-gradient(
+                270deg,
+                #667eea,
+                #764ba2,
+                #43cea2,
+                #185a9d,
+                #ff6a00,
+                #ee0979
+            );
+            background-size: 1200% 1200%;
+            animation: shinyBG 14s ease infinite;
+        }
+
+        @keyframes shinyBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: white;
+            width: 420px;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow:
+                0 0 20px rgba(255,255,255,0.6),
+                0 20px 35px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 6px #667eea;
+        }
+
+        button {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #f2f2f2;
+        }
+
+        .action-btn {
+            padding: 4px 8px;
+            font-size: 12px;
+            margin: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card" onmouseover="cardHover()">
+    <h2>Student Form</h2>
+
+    <form onsubmit="saveStudent(event)">
+        <input type="text" id="name" placeholder="Student Name"
+               onfocus="focusEvent()" onblur="blurEvent()" onkeyup="keyUpEvent()" required>
+
+        <input type="number" id="roll" placeholder="Roll Number" required>
+
+        <select id="course" onchange="changeEvent()">
+            <option value="">Select Course</option>
+            <option>Java</option>
+            <option>Python</option>
+            <option>Web Development</option>
+        </select>
+
+        <button type="submit" onclick="clickEvent()">Save Student</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Roll</th>
+                <th>Course</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="studentTable"></tbody>
+    </table>
+</div>
+
+<script>
+let selectedRow = null;
+
+/* ===== CREATE / UPDATE (SUBMIT EVENT) ===== */
+function saveStudent(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let roll = document.getElementById("roll").value;
+    let course = document.getElementById("course").value;
+
+    if (selectedRow === null) {
+        createStudent(name, roll, course);
+    } else {
+        updateStudent(name, roll, course);
+    }
+
+    document.querySelector("form").reset();
+}
+
+/* ===== CREATE + READ ===== */
+function createStudent(name, roll, course) {
+    let table = document.getElementById("studentTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = name;
+    row.insertCell(1).innerHTML = roll;
+    row.insertCell(2).innerHTML = course;
+    row.insertCell(3).innerHTML = `
+        <button class="action-btn" onclick="editStudent(this)">Edit</button>
+        <button class="action-btn" onclick="deleteStudent(this)">Delete</button>
+    `;
+}
+
+/* ===== EDIT ===== */
+function editStudent(btn) {
+    selectedRow = btn.parentElement.parentElement;
+    document.getElementById("name").value = selectedRow.cells[0].innerHTML;
+    document.getElementById("roll").value = selectedRow.cells[1].innerHTML;
+    document.getElementById("course").value = selectedRow.cells[2].innerHTML;
+}
+
+/* ===== UPDATE ===== */
+function updateStudent(name, roll, course) {
+    selectedRow.cells[0].innerHTML = name;
+    selectedRow.cells[1].innerHTML = roll;
+    selectedRow.cells[2].innerHTML = course;
+    selectedRow = null;
+}
+
+/* ===== DELETE ===== */
+function deleteStudent(btn) {
+    if (confirm("Are you sure you want to delete this student?")) {
+        btn.parentElement.parentElement.remove();
+        alert("Student deleted successfully");
+    }
+}
+
+/* ===== EVENTS ===== */
+function focusEvent() { console.log("Input focused"); }
+function blurEvent() { console.log("Input blurred"); }
+function keyUpEvent() { console.log("Typing..."); }
+function changeEvent() { alert("Course selected"); }
+function clickEvent() { console.log("Button clicked"); }
+function cardHover() { console.log("Mouse over card"); }
+</script>
+
+</body>
+</html>
